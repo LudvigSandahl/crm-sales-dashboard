@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+<!-- Startsida med navigationskort till varje uppgift -->
+<h1 class="text-center" style="padding: 30px 0">Dream Team</h1>
+
+<!-- Rad med kort för varje uppgift -->
+<div class="container">
+    <div class="row">
+
+        <!-- Kort 1: Average Deal Value -->
+        <div class="col-md-3">
+            <a href="/assignment1" class="card-link">
+                <div class="card text-white mb-3" style="background-color: #29ABE2; border-radius: 15px;">
+                    <div class="card-body text-center">
+                        <h5>Average Deal Value</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Kort 2: Deals per Month -->
+        <div class="col-md-3">
+            <a href="/assignment2" class="card-link">
+                <div class="card text-white mb-3" style="background-color: #00A865; border-radius: 15px;">
+                    <div class="card-body text-center">
+                        <h5>Deals per Month</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Kort 3: Value per Customer -->
+        <div class="col-md-3">
+            <a href="/assignment3" class="card-link">
+                <div class="card text-white mb-3" style="background-color: #FF6B6B; border-radius: 15px;">
+                    <div class="card-body text-center">
+                        <h5>Value per Customer</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Kort 4: Customer Status -->
+        <div class="col-md-3">
+            <a href="/assignment4" class="card-link">
+                <div class="card text-white mb-3" style="background-color: #7B2D8B; border-radius: 15px;">
+                    <div class="card-body text-center">
+                        <h5>Customer Status</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

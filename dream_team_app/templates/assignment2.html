@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+<!-- Sida för antal vunna deals per månad -->
+<h1 class="text-center" style="padding-top: 30px">Deals per Month</h1>
+<p class="text-center text-muted">Won deals in 2025</p>
+
+<div class="container">
+    <!-- Canvas-element där Chart.js ritar diagrammet -->
+    <canvas id="dealsChart"></canvas>
+</div>
+
+<script>
+    // Hämta data från Python via Jinja2
+    var months = {{ months | tojson }};
+    var counts = {{ counts | tojson }};
+
+    // Skapa stapeldiagram med Chart.js
+    var ctx = document.getElementById('dealsChart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Number of won deals',
+                data: counts,
+                backgroundColor: '#00A865'
+            }]
+        },
+        options: {
+            legend: {
+                display: false
+            },
+
+            scales: {
+                yAxes: [{
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Number of deals'
+                    },
+                    ticks: {
+                        beginAtZero: true,
+                        stepSize: 1
+                }
+            }]
+         }
+        }
+
+    });
+
+</script>
+
+{% endblock %}

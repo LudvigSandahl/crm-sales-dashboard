@@ -1,0 +1,67 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+<!-- Sida för kundklassificering -->
+<h1 class="text-center" style="padding-top: 30px">Customer Status</h1>
+<p class="text-center text-muted">Classification based on purchase history</p>
+
+<!-- Cirkeldiagram -->
+<div class="container" style="max-width: 600px">
+    <canvas id="statusChart"></canvas>
+</div>
+<div class="container" style="padding-top: 30px">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Last Deal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in company_status %}
+            <tr>
+                <td>{{ company.name }}</td>
+                <td>
+                    {% if company.status == "active" %}
+                        <span style="color: #00A865; font-weight: bold;">Active</span>
+                    {% elif company.status == "prospect" %}
+                        <span style="color: #29ABE2; font-weight: bold;">Prospect</span>
+                    {% elif company.status == "excustomer" %}
+                        <span style="color: #FF7F50; font-weight: bold;">Ex-customer</span>
+                    {% else %}
+                        <span style="color: #D6006B; font-weight: bold;">Not Interested</span>
+                    {% endif %}
+                </td>
+                <td>{{ company.latest_deal_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    var labels = ["Active", "Prospect", "Ex-customer", "Not Interested"];
+    var values = {{ status_values | tojson }};
+
+    var ctx = document.getElementById('statusChart');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: ['#00A865', '#29ABE2', '#FF7F50', '#D6006B']
+            }]
+        },
+        options: {
+            legend: {
+                display: true,
+                position: 'bottom'
+            }
+        }
+    });
+</script>
+
+{% endblock %}

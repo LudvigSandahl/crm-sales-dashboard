@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+<!-- Sida för totalt värde per kund -->
+<h1 class="text-center" style="padding-top: 30px">Value per Customer</h1>
+<p class="text-center text-muted">Won deals in 2025</p>
+
+<div class="container-fluid" style="padding: 0 50px">
+    <!-- Horisontellt stapeldiagram -->
+    <canvas id="customerChart"></canvas>
+</div>
+
+<!-- Tabell med exakta värden -->
+<div class="container" style="padding-top: 30px">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Total Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company, value in value_per_customer.items() %}
+            <tr>
+                <td>{{ company }}</td>
+                <td>{{ value | int}} kr</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    var customers = {{ customers | tojson }};
+    var values = {{ values | tojson }};
+
+    var ctx = document.getElementById('customerChart');
+    new Chart(ctx, {
+        type: 'horizontalBar',
+        data: {
+            labels: customers,
+            datasets: [{
+                data: values,
+                backgroundColor: '#FF6B6B'
+            }]
+        },
+        options: {
+            legend: { display: false },
+            scales: {
+                xAxes: [{
+                    ticks: { beginAtZero: true }
+                }]
+            }
+        }
+    });
+</script>
+
+{% endblock %}
